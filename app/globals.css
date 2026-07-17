@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: initial; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  @apply bg-onyx text-ivory antialiased;
+}
+
+::selection { background: rgba(201, 168, 118, 0.35); color: #f4efe6; }
+
+h1, h2, h3 { text-wrap: balance; }
+
+.eyebrow { @apply text-[11px] uppercase tracking-luxe text-champagne/90 font-medium; }
+.display { @apply font-serif font-light leading-[1.04]; }
+
+.glass {
+  background: linear-gradient(135deg, rgba(255,255,255,0.10), rgba(255,255,255,0.03));
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px -24px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.14);
+}
+
+.hairline { border-color: rgba(255,255,255,0.1); }
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Procedural material + scene surfaces (swap for photography/frame sequences in production) */
+.mat-marble { background: linear-gradient(120deg,#efe9df 0%,#d9d2c4 32%,#f3eee6 55%,#cfc6b4 78%,#ece6da 100%); }
+.mat-walnut { background: linear-gradient(120deg,#3a2a1d,#5a4028 40%,#33241a 70%,#4c3623); }
+.mat-brass { background: linear-gradient(130deg,#7c6231,#c9a876 45%,#8f7340 70%,#d8bd8c); }
+.mat-travertine { background: linear-gradient(120deg,#d8cdb9,#c4b79f 45%,#e0d6c3 75%,#bcae94); }
+.mat-leather { background: linear-gradient(130deg,#4a3327,#6b4a35 50%,#3d2a20); }
+.mat-linen { background: linear-gradient(120deg,#ddd6c6,#cdc5b2 50%,#e5dece); }
+.mat-stoneblue { background: linear-gradient(130deg,#262b2e,#3c4448 55%,#21262a); }
+.mat-plaster { background: linear-gradient(130deg,#efe8db,#e2d9c8 50%,#f4eee2); }
+
+.scene-arrival { background: radial-gradient(140% 100% at 50% 0%, #2b241a 0%, #14110c 45%, #0b0a08 100%); }
+.scene-living { background: radial-gradient(120% 100% at 30% 20%, #38291a 0%, #1c1510 50%, #0b0a08 100%); }
+.scene-kitchen { background: radial-gradient(120% 100% at 70% 25%, #2e2a22 0%, #191712 50%, #0b0a08 100%); }
+.scene-suite { background: radial-gradient(120% 100% at 50% 30%, #241d21 0%, #141114 55%, #0b0a08 100%); }
+.scene-spa { background: radial-gradient(120% 100% at 50% 20%, #1c2426 0%, #101516 55%, #0a0c0c 100%); }
+.scene-night { background: radial-gradient(130% 110% at 50% 0%, #101722 0%, #0b0e14 55%, #08090c 100%); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid rgba(201,168,118,0.9);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
